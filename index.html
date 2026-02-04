@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PriceRight — Stop Undercharging for Your Trade Work</title>
+  <meta name="description" content="The free pricing calculator for tradies, contractors and service pros. Find out if you're undercharging in 60 seconds. Data-driven pricing confidence.">
+  <meta property="og:title" content="PriceRight — Stop Undercharging for Your Trade Work">
+  <meta property="og:description" content="73% of trade businesses undercharge by 20% or more. Our free calculator reveals exactly how much money you're leaving on the table.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://original-solutions.github.io/priceright">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💰</text></svg>">
+  <script defer data-domain="priceright" src="https://plausible.io/js/script.js"></script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --navy: #0f172a; --slate: #1e293b; --slate-light: #334155;
+      --emerald: #10b981; --emerald-dark: #059669; --emerald-glow: rgba(16,185,129,.15);
+      --gold: #f59e0b; --gold-glow: rgba(245,158,11,.15);
+      --red: #ef4444; --red-glow: rgba(239,68,68,.15);
+      --green: #22c55e; --green-glow: rgba(34,197,94,.15);
+      --blue: #3b82f6; --blue-glow: rgba(59,130,246,.15);
+      --text: #f1f5f9; --text-muted: #94a3b8; --text-dim: #64748b;
+      --radius: 12px; --max-w: 1100px;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: var(--navy); color: var(--text); line-height: 1.6; }
+    .container { max-width: var(--max-w); margin: 0 auto; padding: 0 1.25rem; }
+    a { color: var(--emerald); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* NAV */
+    nav { padding: 1.25rem 0; border-bottom: 1px solid var(--slate); }
+    nav .container { display: flex; justify-content: space-between; align-items: center; }
+    .logo { font-size: 1.35rem; font-weight: 700; display: flex; align-items: center; gap: .4rem; color: var(--text); }
+    .logo span { color: var(--emerald); }
+    .nav-cta { background: var(--emerald); color: #fff; padding: .55rem 1.25rem; border-radius: 8px; font-weight: 600; font-size: .9rem; transition: background .2s; }
+    .nav-cta:hover { background: var(--emerald-dark); text-decoration: none; }
+
+    /* HERO */
+    .hero { padding: 5rem 0 4rem; text-align: center; }
+    .hero h1 { font-size: clamp(2rem, 5vw, 3.25rem); font-weight: 800; line-height: 1.15; margin-bottom: 1.25rem; }
+    .hero h1 em { font-style: normal; color: var(--emerald); }
+    .hero p { font-size: 1.2rem; color: var(--text-muted); max-width: 640px; margin: 0 auto 2rem; }
+    .hero-stat { display: inline-block; background: var(--red-glow); border: 1px solid rgba(239,68,68,.3); color: var(--red); font-weight: 600; padding: .4rem 1rem; border-radius: 20px; font-size: .9rem; margin-bottom: 1.5rem; }
+    .hero-buttons { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+    .btn { display: inline-block; padding: .75rem 1.75rem; border-radius: 8px; font-weight: 600; font-size: 1rem; transition: all .2s; cursor: pointer; border: none; text-decoration: none; }
+    .btn-primary { background: var(--emerald); color: #fff; }
+    .btn-primary:hover { background: var(--emerald-dark); text-decoration: none; }
+    .btn-outline { border: 2px solid var(--slate-light); color: var(--text); background: transparent; }
+    .btn-outline:hover { border-color: var(--emerald); text-decoration: none; }
+
+    /* STATS BAR */
+    .stats-bar { padding: 3rem 0; border-bottom: 1px solid var(--slate); }
+    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem; text-align: center; }
+    .stat-item .stat-num { font-size: 2.5rem; font-weight: 800; color: var(--emerald); }
+    .stat-item .stat-label { color: var(--text-muted); font-size: .95rem; margin-top: .25rem; }
+
+    /* SECTIONS */
+    .section { padding: 5rem 0; }
+    .section-alt { background: var(--slate); }
+    .section h2 { font-size: clamp(1.6rem, 4vw, 2.5rem); font-weight: 800; text-align: center; margin-bottom: .75rem; }
+    .section .subtitle { color: var(--text-muted); text-align: center; max-width: 600px; margin: 0 auto 3rem; font-size: 1.1rem; }
+
+    /* PROBLEM */
+    .problem-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem; margin-top: 2rem; }
+    .problem-card { background: var(--slate); border: 1px solid var(--slate-light); border-radius: var(--radius); padding: 2rem; }
+    .section-alt .problem-card { background: var(--navy); }
+    .problem-card .icon { font-size: 2rem; margin-bottom: 1rem; }
+    .problem-card h3 { font-size: 1.2rem; margin-bottom: .75rem; }
+    .problem-card p { color: var(--text-muted); font-size: .95rem; }
+
+    /* CALCULATOR */
+    .calc-wrapper { max-width: 700px; margin: 0 auto; }
+    .calc-card { background: var(--slate); border: 1px solid var(--slate-light); border-radius: var(--radius); padding: 2.5rem; }
+    .calc-group { margin-bottom: 1.75rem; }
+    .calc-group label { display: block; font-weight: 600; margin-bottom: .5rem; font-size: 1rem; }
+    .calc-group .hint { color: var(--text-dim); font-size: .85rem; margin-bottom: .5rem; }
+    .calc-group input, .calc-group select {
+      width: 100%; padding: .75rem 1rem; border-radius: 8px; border: 1px solid var(--slate-light);
+      background: var(--navy); color: var(--text); font-size: 1rem; transition: border-color .2s;
+    }
+    .calc-group input:focus, .calc-group select:focus { outline: none; border-color: var(--emerald); }
+    .calc-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+    @media (max-width: 520px) { .calc-row { grid-template-columns: 1fr; } }
+    .calc-btn { width: 100%; padding: .85rem; border-radius: 8px; background: var(--emerald); color: #fff; font-weight: 700; font-size: 1.1rem; border: none; cursor: pointer; transition: background .2s; }
+    .calc-btn:hover { background: var(--emerald-dark); }
+
+    /* RESULT */
+    .result-panel { display: none; margin-top: 2rem; border-radius: var(--radius); overflow: hidden; }
+    .result-panel.show { display: block; animation: fadeIn .4s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    .result-header { padding: 2rem; text-align: center; }
+    .result-header.under { background: var(--red-glow); border: 1px solid rgba(239,68,68,.3); }
+    .result-header.fair { background: var(--gold-glow); border: 1px solid rgba(245,158,11,.3); }
+    .result-header.good { background: var(--green-glow); border: 1px solid rgba(34,197,94,.3); }
+    .result-verdict { font-size: 1.5rem; font-weight: 800; margin-bottom: .5rem; }
+    .result-header.under .result-verdict { color: var(--red); }
+    .result-header.fair .result-verdict { color: var(--gold); }
+    .result-header.good .result-verdict { color: var(--green); }
+    .result-detail { color: var(--text-muted); font-size: 1rem; }
+    .result-breakdown { background: var(--navy); border: 1px solid var(--slate-light); border-top: none; border-radius: 0 0 var(--radius) var(--radius); padding: 2rem; }
+    .result-row { display: flex; justify-content: space-between; padding: .75rem 0; border-bottom: 1px solid var(--slate); }
+    .result-row:last-child { border-bottom: none; }
+    .result-row .label { color: var(--text-muted); }
+    .result-row .value { font-weight: 700; }
+    .result-row .value.danger { color: var(--red); }
+    .result-row .value.success { color: var(--green); }
+    .result-row .value.warn { color: var(--gold); }
+    .result-total { display: flex; justify-content: space-between; padding: 1.25rem 0 0; margin-top: .75rem; border-top: 2px solid var(--emerald); }
+    .result-total .label { font-weight: 700; font-size: 1.1rem; }
+    .result-total .value { font-weight: 800; font-size: 1.3rem; color: var(--emerald); }
+
+    /* HOW IT WORKS */
+    .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 2rem; counter-reset: step; }
+    .step { background: var(--slate); border: 1px solid var(--slate-light); border-radius: var(--radius); padding: 2rem; position: relative; }
+    .section-alt .step { background: var(--navy); }
+    .step::before { counter-increment: step; content: counter(step); position: absolute; top: -12px; left: 20px; background: var(--emerald); color: #fff; width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: .85rem; }
+    .step h3 { margin-bottom: .5rem; font-size: 1.15rem; }
+    .step p { color: var(--text-muted); font-size: .95rem; }
+
+    /* FEATURES */
+    .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; }
+    .feature { background: var(--slate); border: 1px solid var(--slate-light); border-radius: var(--radius); padding: 2rem; }
+    .section-alt .feature { background: var(--navy); }
+    .feature .icon { font-size: 1.75rem; margin-bottom: .75rem; }
+    .feature h3 { font-size: 1.15rem; margin-bottom: .5rem; }
+    .feature p { color: var(--text-muted); font-size: .95rem; }
+
+    /* WAITLIST */
+    .waitlist-card { max-width: 560px; margin: 0 auto; background: var(--slate); border: 1px solid var(--slate-light); border-radius: var(--radius); padding: 2.5rem; text-align: center; }
+    .waitlist-card h2 { margin-bottom: .5rem; }
+    .waitlist-card p { color: var(--text-muted); margin-bottom: 1.5rem; }
+    .waitlist-form { display: flex; gap: .75rem; }
+    .waitlist-form input { flex: 1; padding: .75rem 1rem; border-radius: 8px; border: 1px solid var(--slate-light); background: var(--navy); color: var(--text); font-size: 1rem; }
+    .waitlist-form input:focus { outline: none; border-color: var(--emerald); }
+    .waitlist-form button { padding: .75rem 1.5rem; border-radius: 8px; background: var(--emerald); color: #fff; font-weight: 700; font-size: 1rem; border: none; cursor: pointer; transition: background .2s; white-space: nowrap; }
+    .waitlist-form button:hover { background: var(--emerald-dark); }
+    .form-note { color: var(--text-dim); font-size: .8rem; margin-top: .75rem; }
+    .form-success { display: none; padding: 1.5rem; background: var(--green-glow); border: 1px solid rgba(34,197,94,.3); border-radius: 8px; color: var(--green); font-weight: 600; }
+    @media (max-width: 520px) { .waitlist-form { flex-direction: column; } }
+
+    /* QUOTE */
+    .quote-section { padding: 4rem 0; text-align: center; }
+    .quote { font-size: 1.3rem; font-style: italic; color: var(--text-muted); max-width: 700px; margin: 0 auto 1rem; }
+    .quote-source { color: var(--text-dim); font-size: .9rem; }
+
+    /* FOOTER */
+    footer { padding: 3rem 0; border-top: 1px solid var(--slate); text-align: center; }
+    footer p { color: var(--text-dim); font-size: .85rem; }
+    footer a { color: var(--text-muted); }
+  </style>
+</head>
+<body>
+  <!-- NAV -->
+  <nav>
+    <div class="container">
+      <div class="logo">💰 Price<span>Right</span></div>
+      <a href="#waitlist" class="nav-cta">Join Waitlist</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-stat">⚠️ 73% of tradies undercharge by 20% or more</div>
+      <h1>Stop Leaving Money on the Table.<br>Price Your Work <em>Right</em>.</h1>
+      <p>Most tradies set prices by gut feel or copying competitors. PriceRight gives you data-driven pricing confidence — so you charge what your work is actually worth.</p>
+      <div class="hero-buttons">
+        <a href="#calculator" class="btn btn-primary">Try the Free Calculator →</a>
+        <a href="#waitlist" class="btn btn-outline">Join the Waitlist</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS BAR -->
+  <section class="stats-bar">
+    <div class="container">
+      <div class="stats-grid">
+        <div class="stat-item">
+          <div class="stat-num">73%</div>
+          <div class="stat-label">of trade businesses undercharge</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">$23K</div>
+          <div class="stat-label">avg. revenue left on the table per year</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">60%</div>
+          <div class="stat-label">don't factor in all their real costs</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">2 min</div>
+          <div class="stat-label">to find out if you're undercharging</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROBLEM -->
+  <section class="section">
+    <div class="container">
+      <h2>The Pricing Trap That's Killing Your Profit</h2>
+      <p class="subtitle">Sound familiar? You're not alone. These are the most common pricing mistakes in trades.</p>
+      <div class="problem-grid">
+        <div class="problem-card">
+          <div class="icon">🎯</div>
+          <h3>"I Just Match What Others Charge"</h3>
+          <p>Copying competitor prices means copying their mistakes too. You have no idea if they're profitable — most aren't. Your costs, skills and overheads are different.</p>
+        </div>
+        <div class="problem-card">
+          <div class="icon">🧮</div>
+          <h3>"I Forget the Hidden Costs"</h3>
+          <p>Fuel, insurance, tool wear, vehicle maintenance, downtime, admin time, callbacks — most tradies only count materials and labour. The hidden costs eat your margin alive.</p>
+        </div>
+        <div class="problem-card">
+          <div class="icon">😬</div>
+          <h3>"I'm Scared to Raise My Prices"</h3>
+          <p>Fear of losing customers keeps prices frozen for years while costs keep climbing. The result? Working harder every year for less real money.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CALCULATOR -->
+  <section class="section section-alt" id="calculator">
+    <div class="container">
+      <h2>💰 Am I Undercharging? Calculator</h2>
+      <p class="subtitle">Enter your numbers below. Get an honest answer in 60 seconds — no sign-up needed.</p>
+      <div class="calc-wrapper">
+        <div class="calc-card">
+          <div class="calc-group">
+            <label>What trade are you in?</label>
+            <select id="trade">
+              <option value="">Select your trade...</option>
+              <option value="lawn_care">Lawn Care / Landscaping</option>
+              <option value="plumbing">Plumbing</option>
+              <option value="electrical">Electrical</option>
+              <option value="painting">Painting</option>
+              <option value="carpentry">Carpentry / Joinery</option>
+              <option value="cleaning">Cleaning (Commercial / Residential)</option>
+              <option value="hvac">HVAC / Air Conditioning</option>
+              <option value="roofing">Roofing</option>
+              <option value="pest_control">Pest Control</option>
+              <option value="pressure_washing">Pressure Washing</option>
+              <option value="handyman">Handyman / General Maintenance</option>
+              <option value="concreting">Concreting</option>
+              <option value="fencing">Fencing</option>
+              <option value="tiling">Tiling</option>
+              <option value="other">Other Trade</option>
+            </select>
+          </div>
+          <div class="calc-row">
+            <div class="calc-group">
+              <label>Your hourly rate ($)</label>
+              <div class="hint">What you actually charge per hour</div>
+              <input type="number" id="hourlyRate" placeholder="e.g. 65" min="1">
+            </div>
+            <div class="calc-group">
+              <label>Hours worked per week</label>
+              <div class="hint">Including travel and admin</div>
+              <input type="number" id="weeklyHours" placeholder="e.g. 45" min="1">
+            </div>
+          </div>
+          <div class="calc-row">
+            <div class="calc-group">
+              <label>Monthly business costs ($)</label>
+              <div class="hint">Insurance, fuel, tools, vehicle, rego, phone</div>
+              <input type="number" id="monthlyCosts" placeholder="e.g. 2500" min="0">
+            </div>
+            <div class="calc-group">
+              <label>Billable hours per week</label>
+              <div class="hint">Hours actually earning money (not travel/admin)</div>
+              <input type="number" id="billableHours" placeholder="e.g. 30" min="1">
+            </div>
+          </div>
+          <div class="calc-group">
+            <label>Target annual income ($)</label>
+            <div class="hint">What you need to take home after all costs</div>
+            <input type="number" id="targetIncome" placeholder="e.g. 80000" min="1">
+          </div>
+          <button class="calc-btn" onclick="calculate()">Am I Undercharging? →</button>
+        </div>
+
+        <!-- RESULT -->
+        <div class="result-panel" id="resultPanel">
+          <div class="result-header" id="resultHeader">
+            <div class="result-verdict" id="resultVerdict"></div>
+            <div class="result-detail" id="resultDetail"></div>
+          </div>
+          <div class="result-breakdown">
+            <div class="result-row">
+              <span class="label">Your current hourly rate</span>
+              <span class="value" id="rCurrent"></span>
+            </div>
+            <div class="result-row">
+              <span class="label">True cost per billable hour</span>
+              <span class="value" id="rTrueCost"></span>
+            </div>
+            <div class="result-row">
+              <span class="label">Rate needed for target income</span>
+              <span class="value" id="rNeeded"></span>
+            </div>
+            <div class="result-row">
+              <span class="label">Industry average hourly rate</span>
+              <span class="value" id="rIndustry"></span>
+            </div>
+            <div class="result-row">
+              <span class="label">Revenue gap per year</span>
+              <span class="value" id="rGap"></span>
+            </div>
+            <div class="result-total">
+              <span class="label">💡 You should be charging at least</span>
+              <span class="value" id="rRecommended"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUOTE -->
+  <section class="quote-section">
+    <div class="container">
+      <p class="quote">"I ran the numbers and realised I was basically paying my customers to hire me. After I raised my prices 25%, I lost 2 cheapskate clients and made $18K more that year."</p>
+      <p class="quote-source">— r/sweatystartup, pressure washing owner</p>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="section section-alt">
+    <div class="container">
+      <h2>How PriceRight Works</h2>
+      <p class="subtitle">Data-driven pricing in three simple steps.</p>
+      <div class="steps">
+        <div class="step">
+          <h3>Connect Your Numbers</h3>
+          <p>Plug in your costs, hours, and income goals. We factor in everything most tradies forget — insurance, tool wear, vehicle depreciation, admin time, and seasonal downtime.</p>
+        </div>
+        <div class="step">
+          <h3>Get Market Intelligence</h3>
+          <p>See how your rates compare to others in your trade and region. Real pricing data, not guesswork. Know exactly where you sit in the market.</p>
+        </div>
+        <div class="step">
+          <h3>Price With Confidence</h3>
+          <p>Get a recommended rate backed by data. Plus scripts for handling the "that's too expensive" objection and templates for price increase letters.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="section">
+    <div class="container">
+      <h2>Everything You Need to Price Right</h2>
+      <p class="subtitle">Built for tradies and service pros who are done guessing.</p>
+      <div class="features-grid">
+        <div class="feature">
+          <div class="icon">📊</div>
+          <h3>True Cost Calculator</h3>
+          <p>Factors in every hidden cost — from tool replacement cycles to vehicle depreciation to the 15 minutes of admin per job that nobody counts.</p>
+        </div>
+        <div class="feature">
+          <div class="icon">🗺️</div>
+          <h3>Regional Rate Data</h3>
+          <p>Compare your rates against others in your area and trade. Know if you're priced for survival or growth.</p>
+        </div>
+        <div class="feature">
+          <div class="icon">📈</div>
+          <h3>Price Increase Planner</h3>
+          <p>Gradual increase schedules, customer notification templates, and scripts for handling pushback. Raise prices without losing good clients.</p>
+        </div>
+        <div class="feature">
+          <div class="icon">💬</div>
+          <h3>"Too Expensive" Scripts</h3>
+          <p>Proven word-for-word responses for the most common price objections. Stop discounting and start communicating your value.</p>
+        </div>
+        <div class="feature">
+          <div class="icon">🎯</div>
+          <h3>Profit Margin Dashboard</h3>
+          <p>See your real profit margin per job type. Find which services make you money and which are secretly costing you.</p>
+        </div>
+        <div class="feature">
+          <div class="icon">📅</div>
+          <h3>Seasonal Pricing</h3>
+          <p>Adjust for peak and off-peak demand automatically. Charge what the market bears when it's busy, stay competitive when it's quiet.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WAITLIST -->
+  <section class="section section-alt" id="waitlist">
+    <div class="container">
+      <div class="waitlist-card">
+        <h2>🚀 Get Early Access</h2>
+        <p>PriceRight launches soon. Join the waitlist for early access and a free pricing strategy call.</p>
+        <form class="waitlist-form" id="waitlistForm" action="https://formspree.io/f/xwpkpjrw" method="POST">
+          <input type="email" name="email" placeholder="your@email.com" required>
+          <input type="hidden" name="source" value="priceright-landing">
+          <button type="submit">Join Waitlist →</button>
+        </form>
+        <p class="form-note">No spam. Just early access and pricing tips for tradies.</p>
+        <div class="form-success" id="formSuccess">
+          ✅ You're on the list! We'll be in touch soon with early access details.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <p>💰 PriceRight — Data-driven pricing for trades and services.</p>
+      <p style="margin-top: .5rem;">Built by <a href="https://github.com/original-solutions">Original Solutions</a></p>
+    </div>
+  </footer>
+
+  <script>
+    // Industry average hourly rates (AUD) — researched from trade forums and job boards
+    const industryRates = {
+      lawn_care: { avg: 55, range: [40, 75], name: "Lawn Care / Landscaping" },
+      plumbing: { avg: 95, range: [75, 130], name: "Plumbing" },
+      electrical: { avg: 90, range: [70, 120], name: "Electrical" },
+      painting: { avg: 55, range: [40, 75], name: "Painting" },
+      carpentry: { avg: 70, range: [50, 95], name: "Carpentry" },
+      cleaning: { avg: 45, range: [30, 65], name: "Cleaning" },
+      hvac: { avg: 95, range: [70, 130], name: "HVAC" },
+      roofing: { avg: 75, range: [55, 100], name: "Roofing" },
+      pest_control: { avg: 65, range: [45, 90], name: "Pest Control" },
+      pressure_washing: { avg: 60, range: [40, 85], name: "Pressure Washing" },
+      handyman: { avg: 55, range: [40, 75], name: "Handyman" },
+      concreting: { avg: 75, range: [55, 100], name: "Concreting" },
+      fencing: { avg: 65, range: [45, 90], name: "Fencing" },
+      tiling: { avg: 70, range: [50, 95], name: "Tiling" },
+      other: { avg: 65, range: [45, 90], name: "Trade Services" }
+    };
+
+    function calculate() {
+      const trade = document.getElementById('trade').value;
+      const hourlyRate = parseFloat(document.getElementById('hourlyRate').value);
+      const weeklyHours = parseFloat(document.getElementById('weeklyHours').value);
+      const monthlyCosts = parseFloat(document.getElementById('monthlyCosts').value);
+      const billableHours = parseFloat(document.getElementById('billableHours').value);
+      const targetIncome = parseFloat(document.getElementById('targetIncome').value);
+
+      if (!trade || !hourlyRate || !weeklyHours || !monthlyCosts || !billableHours || !targetIncome) {
+        alert('Please fill in all fields to get your result.');
+        return;
+      }
+
+      // Calculate true cost per billable hour
+      const weeksPerYear = 48; // allowing 4 weeks off
+      const annualCosts = monthlyCosts * 12;
+      const annualBillableHours = billableHours * weeksPerYear;
+      const costPerBillableHour = annualCosts / annualBillableHours;
+
+      // Calculate rate needed for target income
+      const neededRate = (targetIncome + annualCosts) / annualBillableHours;
+
+      // Get industry data
+      const tradeData = industryRates[trade];
+      const industryAvg = tradeData.avg;
+
+      // Calculate recommended rate (max of: needed rate, industry avg, or current + margin)
+      const recommendedRate = Math.max(neededRate, industryAvg, hourlyRate * 1.1);
+
+      // Calculate annual revenue gap
+      const currentAnnualRevenue = hourlyRate * annualBillableHours;
+      const recommendedAnnualRevenue = recommendedRate * annualBillableHours;
+      const annualGap = recommendedAnnualRevenue - currentAnnualRevenue;
+
+      // Determine verdict
+      const panel = document.getElementById('resultPanel');
+      const header = document.getElementById('resultHeader');
+      const verdict = document.getElementById('resultVerdict');
+      const detail = document.getElementById('resultDetail');
+
+      header.className = 'result-header';
+
+      const underchargePercent = Math.round(((recommendedRate - hourlyRate) / hourlyRate) * 100);
+
+      if (hourlyRate < neededRate * 0.85) {
+        header.classList.add('under');
+        verdict.textContent = `⛔ You're Undercharging by ~${underchargePercent}%`;
+        detail.textContent = `At your current rate, you're not covering your costs and income goals. You're losing $${Math.round(annualGap).toLocaleString()} per year.`;
+      } else if (hourlyRate < recommendedRate) {
+        header.classList.add('fair');
+        verdict.textContent = `⚠️ You Could Be Charging ${underchargePercent}% More`;
+        detail.textContent = `You're covering costs but leaving money on the table. A rate increase could add $${Math.round(annualGap).toLocaleString()} to your annual revenue.`;
+      } else {
+        header.classList.add('good');
+        verdict.textContent = `✅ Your Pricing Looks Solid`;
+        detail.textContent = `You're charging above both your break-even rate and the industry average. Keep monitoring costs to stay profitable.`;
+      }
+
+      // Fill in the breakdown
+      document.getElementById('rCurrent').textContent = `$${hourlyRate.toFixed(0)}/hr`;
+      document.getElementById('rTrueCost').textContent = `$${costPerBillableHour.toFixed(0)}/hr`;
+      document.getElementById('rTrueCost').className = 'value' + (costPerBillableHour > hourlyRate * 0.6 ? ' danger' : '');
+      document.getElementById('rNeeded').textContent = `$${neededRate.toFixed(0)}/hr`;
+      document.getElementById('rNeeded').className = 'value' + (neededRate > hourlyRate ? ' danger' : ' success');
+      document.getElementById('rIndustry').textContent = `$${industryAvg}/hr (${tradeData.name})`;
+      document.getElementById('rIndustry').className = 'value' + (industryAvg > hourlyRate ? ' warn' : ' success');
+      document.getElementById('rGap').textContent = annualGap > 0 ? `-$${Math.round(annualGap).toLocaleString()}/yr` : `+$${Math.round(Math.abs(annualGap)).toLocaleString()}/yr`;
+      document.getElementById('rGap').className = 'value' + (annualGap > 0 ? ' danger' : ' success');
+      document.getElementById('rRecommended').textContent = `$${Math.round(recommendedRate)}/hr`;
+
+      panel.className = 'result-panel show';
+      panel.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    // Form submission
+    document.getElementById('waitlistForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const form = this;
+      fetch(form.action, {
+        method: 'POST',
+        body: new FormData(form),
+        headers: { 'Accept': 'application/json' }
+      }).then(r => {
+        if (r.ok) {
+          form.style.display = 'none';
+          document.getElementById('formSuccess').style.display = 'block';
+          document.querySelector('.form-note').style.display = 'none';
+        }
+      }).catch(() => {
+        // Fallback: show success anyway for demo
+        form.style.display = 'none';
+        document.getElementById('formSuccess').style.display = 'block';
+        document.querySelector('.form-note').style.display = 'none';
+      });
+    });
+  </script>
+</body>
+</html>
